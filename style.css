@@ -1,0 +1,265 @@
+:root {
+    --bg: #f8f4ee;
+    --card-bg: #ffffff;
+    --text: #2c1e16;
+    --muted: #725e53;
+    --accent: #8c5230;
+    --accent-dark: #6e3e22;
+    --border: #e4dcd2;
+    --radius: 12px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 32px 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+}
+
+.logo {
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+nav a.active {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.hero {
+    background: linear-gradient(135deg, #f3e7d7, #e7d1b9);
+    padding: 48px 32px;
+    border-radius: var(--radius);
+    margin-bottom: 32px;
+}
+
+.hero h1 {
+    font-size: 36px;
+}
+
+.hero p {
+    margin: 12px 0 20px;
+    color: var(--muted);
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    border: none;
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+    background-color: var(--accent-dark);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.features h2,
+.menu-section h1,
+.contact-section h1 {
+    margin-bottom: 16px;
+}
+
+.menu-section > p {
+    color: var(--muted);
+    margin-bottom: 24px;
+}
+
+.cards,
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card,
+.menu-card,
+.contact-info,
+.contact-form {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+}
+
+.card,
+.menu-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover,
+.menu-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(44, 30, 22, 0.08);
+}
+
+.card h3 {
+    font-size: 16px;
+    font-weight: normal;
+}
+
+.menu-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.price {
+    margin-top: auto;
+    padding-top: 8px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background-color: var(--accent);
+    color: #ffffff;
+    font-size: 12px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    transition: transform 0.2s;
+}
+
+.menu-card:hover .badge {
+    transform: scale(1.08);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.contact-info h2,
+.contact-form h2 {
+    font-size: 20px;
+    margin-bottom: 14px;
+}
+
+.contact-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.contact-list li::before {
+    content: "•";
+    color: var(--accent);
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.contact-form label {
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    background-color: var(--bg);
+    color: var(--text);
+    transition: border-color 0.2s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.contact-form .btn {
+    align-self: flex-start;
+    margin-top: 8px;
+}
+
+@media (max-width: 760px) {
+    .cards,
+    .menu-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
